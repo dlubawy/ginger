@@ -37,7 +37,7 @@ pkgs.stdenv.mkDerivation {
     mv package $out/lib/node_modules/playwright-core
     cat > $out/bin/playwright-cli <<'EOF'
     #!/bin/sh
-    exec ${pkgs.nodejs}/bin/node "$out/lib/node_modules/@playwright/cli/playwright-cli.js" "$@"
+    exec ${pkgs.nodejs}/bin/node "/lib/node_modules/@playwright/cli/playwright-cli.js" "$@"
     EOF
     chmod 0755 $out/bin/playwright-cli
   '';
